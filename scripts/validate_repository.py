@@ -8,8 +8,9 @@ manifest と配置の一致は harness-tools/tools/validate-plugin-repository.py
 合格述語: 各入口の SKILL.md が、自分の references/ にある全 .md へ `[..](references/<名前>.md)` の形で直接リンクし、リンク先が実在する。
   SKILL.md と references は、兄弟の入口の中身を指す path（`skills/<兄弟>/`、`../<兄弟>/`、`<兄弟>/references/`、`<兄弟>/scripts/`、`<兄弟>/SKILL.md`）を書かない。
 失敗時の診断: `FAIL: <理由>` を1行。終了code 1
-正例: この repository そのもの。構造だけを満たす短い SKILL.md。兄弟や外部の入口の名前を backtick で挙げるだけの文
+正例: この repository そのもの。構造だけを満たす短い SKILL.md。兄弟の入口の名前を backtick で挙げるだけの文
 反例: self-test の、reference の欠落、SKILL.md と reference からの兄弟の path への参照
+ほかの plugin の名前を書かないことは harness-tools の root 契約が見るので、ここでは見ない。
 意味評価として残す範囲: 名前を挙げた文が兄弟への依存を作っていないか、文章の良し悪し
 """
 from __future__ import annotations
@@ -114,9 +115,9 @@ def self_test(repository: Path) -> None:
     with tempfile.TemporaryDirectory(prefix="development-convention-sibling-name-") as value:
         candidate = copy_repository(repository, value)
         entry = candidate / package / "skills/apply-yagni/SKILL.md"
-        entry.write_text(entry.read_text(encoding="utf-8") + "\n層の置き場の判断は `apply-layer-convention` が持つ。Go の一つの層は go-convention の `develop-usecase` などが仕上げる。\n", encoding="utf-8")
+        entry.write_text(entry.read_text(encoding="utf-8") + "\n層の置き場の判断は `apply-layer-convention` が持つ。\n", encoding="utf-8")
         validate_repository(candidate)
-        print("Repository positive: passed (兄弟と外部packageの公開入口をbacktickの名前で挙げる境界の宣言)")
+        print("Repository positive: passed (兄弟の公開入口をbacktickの名前で挙げる境界の宣言)")
 
     def remove_reference(root: Path) -> None:
         (root / package / "skills/protect-entry-points/references/token-verification.md").unlink()
